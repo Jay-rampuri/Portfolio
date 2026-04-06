@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jay Rajput — SEO Expert & AI-Driven Growth Marketer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #181818;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --accent: #c8f135;
+    --accent2: #a8e000;
+    --text: #f0ede6;
+    --muted: #888880;
+    --muted2: #555550;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 8rem 3rem 5rem;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 8vw, 8rem);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 2.5rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .hero-sub {
+    max-width: 540px;
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0.75rem 1.75rem;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0a0a;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border2);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    position: absolute; right: 3rem; bottom: 5rem;
+    display: flex; flex-direction: column; gap: 2rem; align-items: flex-end;
+  }
+  .stat-item { text-align: right; }
+  .stat-num {
+    display: block;
+    font-family: var(--serif);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .hero-line {
+    position: absolute; right: 3rem; top: 8rem;
+    width: 1px; height: 120px;
+    background: linear-gradient(to bottom, transparent, var(--border2));
+  }
+
+  /* SECTION BASE */
+  section { padding: 6rem 3rem; border-bottom: 1px solid var(--border); }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 60px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .section-title em { font-style: italic; font-weight: 400; color: var(--accent); }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+  .about-text p { color: var(--muted); font-size: 15px; margin-bottom: 1.2rem; line-height: 1.9; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .about-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    background: rgba(200,241,53,0.08);
+    border: 1px solid rgba(200,241,53,0.2);
+    padding: 4px 12px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .about-focus-list { list-style: none; }
+  .about-focus-list li {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .about-focus-list li:last-child { border-bottom: none; }
+  .about-focus-list li .icon {
+    width: 28px; height: 28px; min-width: 28px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+  }
+  .about-focus-list li strong { display: block; color: var(--text); font-weight: 500; margin-bottom: 2px; }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 3rem;
+    border: 1px solid var(--border);
+  }
+  .skill-card {
+    background: var(--bg);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+  .skill-card:hover { background: var(--bg3); }
+  .skill-card-icon {
+    font-size: 22px;
+    margin-bottom: 1rem;
+  }
+  .skill-card h3 {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 1rem;
+    letter-spacing: 0.02em;
+  }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-pill {
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--muted);
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 2px;
+  }
+
+  /* 2026 SKILLS MARQUEE */
+  .skills-2026 {
+    background: var(--bg2);
+    padding: 4rem 0;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .marquee-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 2rem;
+    animation: marquee 30s linear infinite;
+    width: max-content;
+  }
+  .marquee-track:hover { animation-play-state: paused; }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .marquee-item {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted2);
+    white-space: nowrap;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .marquee-item::before {
+    content: '✦';
+    color: var(--accent);
+    font-size: 10px;
+  }
+  .marquee-item.highlight { color: var(--accent); }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    margin-top: 3rem;
+    border: 1px solid var(--border);
+  }
+  .project-card {
+    background: var(--bg);
+    padding: 2.5rem;
+    transition: background 0.2s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent);
+    transform: scaleY(0);
+    transition: transform 0.3s;
+    transform-origin: top;
+  }
+  .project-card:hover { background: var(--bg3); }
+  .project-card:hover::before { transform: scaleY(1); }
+  .project-industry {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .project-name {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  .project-url {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted2);
+    margin-bottom: 1rem;
+    text-decoration: none;
+  }
+  .project-url:hover { color: var(--accent); }
+  .project-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .project-tag {
+    font-size: 10px;
+    font-family: var(--mono);
+    color: var(--muted2);
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* TOOLS */
+  .tools-section { background: var(--bg2); }
+  .tools-grid {
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    margin-top: 3rem;
+  }
+  .tool-badge {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 0.75rem 1.25rem;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+  .tool-badge:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .tool-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* METRICS */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 3rem;
+    border: 1px solid var(--border);
+  }
+  .metric-card {
+    background: var(--bg);
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  .metric-num {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .metric-name {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* CONTACT */
+  .contact-section { background: var(--bg2); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    margin-top: 3rem;
+  }
+  .contact-heading {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .contact-heading em { font-style: italic; font-weight: 400; color: var(--accent); }
+  .contact-sub { color: var(--muted); font-size: 15px; line-height: 1.8; margin-bottom: 2rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    transition: all 0.2s;
+    border-radius: 3px;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+  .contact-link span { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: auto; }
+  .contact-form-area { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
+  .form-input, .form-textarea {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    padding: 0.75rem 1rem;
+    border-radius: 3px;
+    outline: none;
+    transition: border 0.2s;
+    resize: vertical;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--accent); }
+  .form-textarea { min-height: 120px; }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid var(--border);
+  }
+  footer p { font-family: var(--mono); font-size: 11px; color: var(--muted2); letter-spacing: 0.1em; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    .hero-stats { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.8s forwards;
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.25s; }
+  .delay-3 { animation-delay: 0.4s; }
+  .delay-4 { animation-delay: 0.55s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Jay Rajput</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://www.linkedin.com/in/jay-rajput/" target="_blank" class="btn btn-primary" style="padding: 0.5rem 1.25rem; font-size: 12px;">LinkedIn →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-line"></div>
+  <p class="hero-eyebrow fade-in">SEO Expert · AI Growth Marketer · 7+ Years</p>
+  <h1 class="hero-title fade-in delay-1">
+    Turning<br>Search Into<br><em>Revenue.</em>
+  </h1>
+  <p class="hero-sub fade-in delay-2">
+    I build AI-aligned growth systems that help brands scale organically and profitably — across Google, AI search engines, and LLM platforms.
+  </p>
+  <div class="hero-cta fade-in delay-3">
+    <a href="#projects" class="btn btn-primary">View Projects →</a>
+    <a href="#contact" class="btn btn-outline">Hire Me</a>
+  </div>
+  <div class="hero-stats fade-in delay-4">
+    <div class="stat-item">
+      <span class="stat-num">50+</span>
+      <span class="stat-label">Successful Projects</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">7+</span>
+      <span class="stat-label">Years Experience</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">20+</span>
+      <span class="stat-label">Live Domains Managed</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2 class="section-title">Data-Backed.<br><em>AI-Native.</em> ROI-First.</h2>
+      <p>With <strong>7+ years of deep SEO experience</strong> and 50+ successful projects across diverse industries, I specialize in building growth engines that go beyond rankings — delivering measurable business outcomes.</p>
+      <p>I operate at the intersection of <strong>Search Intelligence, AI Optimization, and Performance Marketing</strong> — ensuring brands get visibility across Google, ChatGPT, Perplexity, and the next generation of AI-driven discovery.</p>
+      <p>Whether you're a startup scaling from zero, an enterprise protecting market share, or an agency looking for a specialist — <strong>I turn search demand into revenue.</strong></p>
+      <div class="about-tags">
+        <span class="tag">GEO</span>
+        <span class="tag">AEO</span>
+        <span class="tag">LLM SEO</span>
+        <span class="tag">Technical SEO</span>
+        <span class="tag">Performance Marketing</span>
+        <span class="tag">Entity SEO</span>
+        <span class="tag">Zero-Click</span>
+        <span class="tag">E-E-A-T</span>
+      </div>
+    </div>
+    <div>
+      <ul class="about-focus-list">
+        <li>
+          <span class="icon">🔍</span>
+          <div><strong>Organic Growth & SEO</strong>Full-funnel SEO strategy from technical audits to content authority building.</div>
+        </li>
+        <li>
+          <span class="icon">🤖</span>
+          <div><strong>AI SEO & LLM Optimization</strong>Getting brands cited in ChatGPT, Perplexity, Gemini, and AI Overviews.</div>
+        </li>
+        <li>
+          <span class="icon">📈</span>
+          <div><strong>Performance Marketing</strong>Google Ads & Meta Ads campaigns with AI-directed bidding and first-party data.</div>
+        </li>
+        <li>
+          <span class="icon">🏗️</span>
+          <div><strong>Technical SEO Audits</strong>Core Web Vitals, JavaScript SEO, crawlability, site migrations.</div>
+        </li>
+        <li>
+          <span class="icon">📊</span>
+          <div><strong>Analytics & Reporting</strong>GA4, Looker Studio dashboards, ROI-first reporting systems.</div>
+        </li>
+        <li>
+          <span class="icon">✍️</span>
+          <div><strong>Content Strategy</strong>Topical authority, pillar-cluster content, E-E-A-T frameworks.</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Skills</div>
+  <h2 class="section-title">What I <em>Bring</em> to the Table</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-icon">⚡</div>
+      <h3>Technical SEO</h3>
+      <div class="skill-pills">
+        <span class="skill-pill">Core Web Vitals</span>
+        <span class="skill-pill">JavaScript SEO</span>
+        <span class="skill-pill">Schema Markup</span>
+        <span class="skill-pill">Site Migration</span>
+        <span class="skill-pill">Crawl Optimization</span>
+        <span class="skill-pill">Server Log Analysis</span>
+        <span class="skill-pill">Canonicalization</span>
+        <span class="skill-pill">HTTPS</span>
+        <span class="skill-pill">Redirect Mgmt</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🧠</div>
+      <h3>AI & Generative SEO (2026)</h3>
+      <div class="skill-pills">
+        <span class="skill-pill">GEO</span>
+        <span class="skill-pill">AEO</span>
+        <span class="skill-pill">LLM Citation Strategy</span>
+        <span class="skill-pill">AI Overviews</span>
+        <span class="skill-pill">ChatGPT Visibility</span>
+        <span class="skill-pill">Perplexity SEO</span>
+        <span class="skill-pill">Zero-Click Strategy</span>
+        <span class="skill-pill">Semantic SEO</span>
+        <span class="skill-pill">Brand Entity SEO</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">📝</div>
+      <h3>Content & On-Page SEO</h3>
+      <div class="skill-pills">
+        <span class="skill-pill">Keyword Research</span>
+        <span class="skill-pill">On-Page Optimization</span>
+        <span class="skill-pill">E-E-A-T Framework</span>
+        <span class="skill-pill">Topical Authority</span>
+        <span class="skill-pill">Pillar-Cluster SEO</span>
+        <span class="skill-pill">Content Gap Analysis</span>
+        <span class="skill-pill">Featured Snippets</span>
+        <span class="skill-pill">Micro-Intent Mapping</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🔗</div>
+      <h3>Off-Page & Digital PR</h3>
+      <div class="skill-pills">
+        <span class="skill-pill">Link Building</span>
+        <span class="skill-pill">Digital PR</span>
+        <span class="skill-pill">Guest Posting</span>
+        <span class="skill-pill">Backlink Analysis</span>
+        <span class="skill-pill">Skyscraper Technique</span>
+        <span class="skill-pill">Broken Link Building</span>
+        <span class="skill-pill">Unlinked Mentions</span>
+        <span class="skill-pill">Reddit/Forum SEO</span>
+        <span class="skill-pill">UGC SEO</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">📣</div>
+      <h3>Performance Marketing (2026)</h3>
+      <div class="skill-pills">
+        <span class="skill-pill">Google Ads (PMax)</span>
+        <span class="skill-pill">Meta Advantage+</span>
+        <span class="skill-pill">First-Party Data</span>
+        <span class="skill-pill">Server-Side Tracking</span>
+        <span class="skill-pill">Conversions API</span>
+        <span class="skill-pill">Short-Form Video Ads</span>
+        <span class="skill-pill">CTV & Programmatic</span>
+        <span class="skill-pill">LTV-Weighted Bidding</span>
+        <span class="skill-pill">DPDP Compliance</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🌍</div>
+      <h3>Local, E-com & Specialist SEO</h3>
+      <div class="skill-pills">
+        <span class="skill-pill">Local SEO</span>
+        <span class="skill-pill">E-commerce SEO</span>
+        <span class="skill-pill">International SEO</span>
+        <span class="skill-pill">Mobile SEO</span>
+        <span class="skill-pill">Voice Search</span>
+        <span class="skill-pill">Multilingual SEO</span>
+        <span class="skill-pill">WordPress SEO</span>
+        <span class="skill-pill">Shopify SEO</span>
+        <span class="skill-pill">CRO & A/B Testing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2026 TICKER -->
+<div class="skills-2026">
+  <p class="marquee-label">✦ 2026 Future-Ready Skills</p>
+  <div class="marquee-track" id="ticker">
+    <span class="marquee-item highlight">GEO — Generative Engine Optimization</span>
+    <span class="marquee-item">AEO — Answer Engine Optimization</span>
+    <span class="marquee-item highlight">LLM Citation Strategy</span>
+    <span class="marquee-item">AI Overviews Optimization</span>
+    <span class="marquee-item highlight">Zero-Click Search Strategy</span>
+    <span class="marquee-item">Topical Authority Building</span>
+    <span class="marquee-item highlight">Micro-Intent Mapping</span>
+    <span class="marquee-item">Multimodal SEO</span>
+    <span class="marquee-item highlight">Brand Entity SEO</span>
+    <span class="marquee-item">Persona-Driven Content</span>
+    <span class="marquee-item highlight">Niche Content Clustering</span>
+    <span class="marquee-item">AI Creative Testing</span>
+    <span class="marquee-item highlight">Server-Side Tracking</span>
+    <span class="marquee-item">Retail Media Strategy</span>
+    <span class="marquee-item highlight">Shoppable Video Ads</span>
+    <span class="marquee-item">Privacy-First Marketing</span>
+    <span class="marquee-item highlight">Omnichannel Attribution</span>
+    <span class="marquee-item">GEO — Generative Engine Optimization</span>
+    <span class="marquee-item">AEO — Answer Engine Optimization</span>
+    <span class="marquee-item highlight">LLM Citation Strategy</span>
+    <span class="marquee-item">AI Overviews Optimization</span>
+    <span class="marquee-item highlight">Zero-Click Search Strategy</span>
+    <span class="marquee-item">Topical Authority Building</span>
+    <span class="marquee-item highlight">Micro-Intent Mapping</span>
+    <span class="marquee-item">Multimodal SEO</span>
+    <span class="marquee-item highlight">Brand Entity SEO</span>
+    <span class="marquee-item">Persona-Driven Content</span>
+    <span class="marquee-item highlight">Niche Content Clustering</span>
+    <span class="marquee-item">AI Creative Testing</span>
+    <span class="marquee-item highlight">Server-Side Tracking</span>
+    <span class="marquee-item">Retail Media Strategy</span>
+    <span class="marquee-item highlight">Shoppable Video Ads</span>
+    <span class="marquee-item">Privacy-First Marketing</span>
+    <span class="marquee-item highlight">Omnichannel Attribution</span>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Work</div>
+  <h2 class="section-title">Projects I've <em>Grown</em></h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <p class="project-industry">EdTech · UAE</p>
+      <h3 class="project-name">GoLearning</h3>
+      <a href="https://www.golearning.ae" target="_blank" class="project-url">golearning.ae ↗</a>
+      <p class="project-desc">SEO strategy for an online learning platform in the UAE market. Focused on international SEO, Arabic-English multilingual optimization, and content authority building.</p>
+      <div class="project-tags"><span class="project-tag">International SEO</span><span class="project-tag">Multilingual</span><span class="project-tag">Content Strategy</span></div>
+    </div>
+
+    <div class="project-card">
+      <p class="project-industry">Home Services · India</p>
+      <h3 class="project-name">HouseHero</h3>
+      <a href="https://househero.in" target="_blank" class="project-url">househero.in ↗</a>
+      <p class="project-desc">Local SEO and Google Business Profile optimization for a home services marketplace. Drove hyperlocal traffic across multiple Indian cities.</p>
+      <div class="project-tags"><span class="project-tag">Local SEO</span><span class="project-tag">GBP Optimization</span><span class="project-tag">On-Page SEO</span></div>
+    </div>
+
+    <div class="project-card">
+      <p class="project-industry">Fintech · India</p>
+      <h3 class="project-name">MoneyBridge</h3>
+      <a href="https://www.moneybridge.in" target="_blank" class="project-url">moneybridge.in ↗</a>
+      <p class="project-desc">Competitive fintech SEO in the BFSI space. Built topical authority clusters around personal finance, loans, and investment — a high-competition niche requiring trust signals and E-E-A-T.</p>
+      <div class="project-tags"><span class="project-tag">Fintech SEO</span><span class="project-tag">E-E-A-T</span><span class="project-tag">Topical Authority</span></div>
+    </div>
+
+    <div class="project-card">
+      <p class="project-industry">Consulting · B2B</p>
+      <h3 class="project-name">Insignia Consultancy</h3>
+      <a href="https://insigniaconsultancy.com" target="_blank" class="project-url">insigniaconsultancy.com ↗</a>
+      <p class="project-desc">B2B SEO and demand generation for a consulting firm. Focused on high-intent keyword targeting, thought leadership content, and LinkedIn SEO integration.</p>
+      <div class="project-tags"><span class="project-tag">B2B SEO</span><span class="project-tag">Demand Gen</span><span class="project-tag">Content Marketing</span></div>
+    </div>
+
+    <div class="project-card">
+      <p class="project-industry">Media & Marketing</p>
+      <h3 class="project-name">TheX Media</h3>
+      <a href="https://www.thexmedia.com" target="_blank" class="project-url">thexmedia.com ↗</a>
+      <p class="project-desc">Full SEO audit and growth strategy for a digital media company. Technical SEO overhaul, content strategy implementation, and backlink profile improvement.</p>
+      <div class="project-tags"><span class="project-tag">Technical SEO</span><span class="project-tag">SEO Audit</span><span class="project-tag">Link Building</span></div>
+    </div>
+
+    <div class="project-card">
+      <p class="project-industry">Real Estate · Premium</p>
+      <h3 class="project-name">TSB Homes</h3>
+      <a href="https://tsbhomes.com" target="_blank" class="project-url">tsbhomes.com ↗</a>
+      <p class="project-desc">Real estate SEO for a premium residential developer. Local SEO, schema markup for property listings, and conversion-focused landing page optimization.</p>
+      <div class="project-tags"><span class="project-tag">Real Estate SEO</span><span class="project-tag">Schema Markup</span><span class="project-tag">CRO</span></div>
+    </div>
+
+    <div class="project-card">
+      <p class="project-industry">ERP / SaaS</p>
+      <h3 class="project-name">ProERP</h3>
+      <a href="https://proerp.co.in" target="_blank" class="project-url">proerp.co.in ↗</a>
+      <p class="project-desc">B2B SaaS SEO for an ERP solutions provider. Focus on solution-specific keyword clusters, technical SEO for the platform, and lead-generation content.</p>
+      <div class="project-tags"><span class="project-tag">SaaS SEO</span><span class="project-tag">B2B</span><span class="project-tag">Lead Gen</span></div>
+    </div>
+
+    <div class="project-card">
+      <p class="project-industry">Fashion & Luxury</p>
+      <h3 class="project-name">Luxore by Palak</h3>
+      <a href="https://luxorebypalak.com" target="_blank" class="project-url">luxorebypalak.com ↗</a>
+      <p class="project-desc">E-commerce SEO for a luxury fashion brand. Product page optimization, image SEO, collection-level content strategy, and performance marketing integration.</p>
+      <div class="project-tags"><span class="project-tag">E-commerce SEO</span><span class="project-tag">Fashion</span><span class="project-tag">Image SEO</span></div>
+    </div>
+
+    <div class="project-card">
+      <p class="project-industry">IT Services</p>
+      <h3 class="project-name">Sparx IT Solutions</h3>
+      <a href="https://www.sparxitsolutions.com" target="_blank" class="project-url">sparxitsolutions.com ↗</a>
+      <p class="project-desc">Enterprise SEO for a leading IT services company. Managed large-scale content architecture, international SEO for multiple geographies, and technical audits.</p>
+      <div class="project-tags"><span class="project-tag">Enterprise SEO</span><span class="project-tag">International</span><span class="project-tag">Technical Audit</span></div>
+    </div>
+
+    <div class="project-card">
+      <p class="project-industry">Web Development Agency</p>
+      <h3 class="project-name">CSS Chopper</h3>
+      <a href="https://www.csschopper.com" target="_blank" class="project-url">csschopper.com ↗</a>
+      <p class="project-desc">Agency SEO including service page optimization, case study content strategy, and competitive link building in the web development services niche.</p>
+      <div class="project-tags"><span class="project-tag">Agency SEO</span><span class="project-tag">Off-Page SEO</span><span class="project-tag">Link Building</span></div>
+    </div>
+
+    <div class="project-card">
+      <p class="project-industry">Manufacturing & B2B</p>
+      <h3 class="project-name">Braro Industries</h3>
+      <a href="https://braroindustries.com" target="_blank" class="project-url">braroindustries.com ↗</a>
+      <p class="project-desc">Industrial B2B SEO for a manufacturing company. Targeting procurement-stage keywords, product catalog optimization, and technical SEO for a large product database.</p>
+      <div class="project-tags"><span class="project-tag">Industrial SEO</span><span class="project-tag">B2B</span><span class="project-tag">E-commerce SEO</span></div>
+    </div>
+
+    <div class="project-card">
+      <p class="project-industry">B2B Marketplace</p>
+      <h3 class="project-name">Tradologie</h3>
+      <a href="https://www.tradologie.com/lp/" target="_blank" class="project-url">tradologie.com ↗</a>
+      <p class="project-desc">SEO and landing page optimization for a large-scale B2B trade marketplace. Focus on high-volume commercial keyword targeting and conversion rate optimization.</p>
+      <div class="project-tags"><span class="project-tag">Marketplace SEO</span><span class="project-tag">CRO</span><span class="project-tag">Landing Pages</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools-section" id="tools">
+  <div class="section-label">Tools</div>
+  <h2 class="section-title">My <em>Tech Stack</em></h2>
+  <div class="tools-grid">
+    <div class="tool-badge"><span class="tool-dot"></span>Google Analytics (GA4)</div>
+    <div class="tool-badge"><span class="tool-dot"></span>Google Search Console</div>
+    <div class="tool-badge"><span class="tool-dot"></span>Ahrefs</div>
+    <div class="tool-badge"><span class="tool-dot"></span>SEMrush</div>
+    <div class="tool-badge"><span class="tool-dot"></span>Moz Pro</div>
+    <div class="tool-badge"><span class="tool-dot"></span>Screaming Frog</div>
+    <div class="tool-badge"><span class="tool-dot"></span>Surfer SEO</div>
+    <div class="tool-badge"><span class="tool-dot"></span>Yoast SEO / Rank Math</div>
+    <div class="tool-badge"><span class="tool-dot"></span>Ubersuggest</div>
+    <div class="tool-badge"><span class="tool-dot"></span>AnswerThePublic</div>
+    <div class="tool-badge"><span class="tool-dot"></span>Google PageSpeed Insights</div>
+    <div class="tool-badge"><span class="tool-dot"></span>GTmetrix</div>
+    <div class="tool-badge"><span class="tool-dot"></span>Google Keyword Planner</div>
+    <div class="tool-badge"><span class="tool-dot"></span>Looker Studio</div>
+    <div class="tool-badge"><span class="tool-dot"></span>Google Ads</div>
+    <div class="tool-badge"><span class="tool-dot"></span>Meta Ads Manager</div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section>
+  <div class="section-label">What I Track</div>
+  <h2 class="section-title">Metrics That <em>Matter</em></h2>
+  <div class="metrics-grid">
+    <div class="metric-card"><div class="metric-num">↑</div><div class="metric-name">Organic Traffic</div></div>
+    <div class="metric-card"><div class="metric-num">#</div><div class="metric-name">Keyword Rankings</div></div>
+    <div class="metric-card"><div class="metric-num">%</div><div class="metric-name">Click-Through Rate</div></div>
+    <div class="metric-card"><div class="metric-num">↓</div><div class="metric-name">Bounce Rate</div></div>
+    <div class="metric-card"><div class="metric-num">⚡</div><div class="metric-name">Core Web Vitals</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-label">Contact</div>
+  <div class="contact-grid">
+    <div>
+      <h2 class="contact-heading">Let's <em>Build</em> Something Great.</h2>
+      <p class="contact-sub">Open to full-time roles, consulting projects, and long-term retainers. If you need an SEO expert who thinks in systems and speaks in results — let's talk.</p>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/jay-rajput/" target="_blank" class="contact-link">
+          LinkedIn Profile
+          <span>linkedin.com/in/jay-rajput ↗</span>
+        </a>
+        <a href="mailto:jay@example.com" class="contact-link">
+          Email Me
+          <span>Get in touch ↗</span>
+        </a>
+        <a href="#projects" class="contact-link">
+          View Projects
+          <span>20+ live projects ↗</span>
+        </a>
+      </div>
+    </div>
+    <div class="contact-form-area">
+      <div class="form-group">
+        <label class="form-label">Your Name</label>
+        <input type="text" class="form-input" placeholder="John Smith">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" placeholder="john@company.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-textarea" placeholder="Tell me about your project or opportunity..."></textarea>
+      </div>
+      <button class="btn btn-primary" style="align-self: flex-start; margin-top: 0.5rem;">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Jay Rajput — SEO Expert & AI Growth Marketer</p>
+  <p>Delhi, India · Available for Global Projects</p>
+</footer>
+
+<script>
+  // Simple scroll fade-in for sections
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.skill-card, .project-card, .metric-card, .tool-badge').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
